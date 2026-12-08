@@ -875,6 +875,22 @@ button:focus-visible,
   box-shadow: 0 0 70px rgb(52 34 41 / 8%);
 }
 
+.portfolio-shell > .portfolio-glow {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100dvh;
+  margin-bottom: -100vh;
+  margin-bottom: -100dvh;
+  pointer-events: none;
+}
+
+.portfolio-shell > :not(.portfolio-glow):not(.bottom-nav) {
+  position: relative;
+  z-index: 1;
+}
+
 .site-header {
   min-height: 70px;
   padding-inline: 24px;

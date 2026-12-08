@@ -8,6 +8,7 @@ import Ballpit from './components/Ballpit';
 import CrystalizedBall from './components/CrystalizedBall';
 import FlexCarousel from './components/FlexCarousel';
 import FoldText from './components/FoldText';
+import GlowCursor from './components/GlowCursor';
 import SplashCursor from './components/SplashCursor';
 import flowerOne from '../images/flower1.jpg';
 import flowerTwo from '../images/flower2.jpg';
@@ -112,6 +113,18 @@ function BottomNav() {
 function App() {
   return (
     <main className="portfolio-shell">
+      <GlowCursor
+        className="portfolio-glow"
+        color="#ec4899"
+        intensity={1.3}
+        trailWidth={3}
+        linger={1.4}
+        glow={1.2}
+        clickBurst
+        theme="dark"
+        quality="low"
+        maxDevicePixelRatio={1}
+      />
       <header className="site-header">
         <a className="brand-mark" href="#home" aria-label="Jhanna Buenaventura, home">
           <CrystalizedBall
