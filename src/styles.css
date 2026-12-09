@@ -1,5 +1,5 @@
 :root {
-  font-family: "Archivo", sans-serif;
+  font-family: "Inter", sans-serif;
   color: #242522;
   background: #f3f1ec;
   font-synthesis: none;
@@ -86,7 +86,7 @@ a:focus-visible {
   border-radius: 50%;
   background: var(--ink);
   color: var(--paper);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -1.5px;
@@ -173,7 +173,7 @@ p {
 .hero h1 {
   max-width: 375px;
   margin: 24px 0 18px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: clamp(46px, 12.5vw, 57px);
   font-weight: 500;
   letter-spacing: -.075em;
@@ -256,7 +256,7 @@ p {
 
 .hero-stamp text {
   fill: currentColor;
-  font-family: "Archivo", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 1.2px;
@@ -293,7 +293,7 @@ p {
 
 .section-heading h2 {
   margin: 11px 0 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 34px;
   font-weight: 500;
   letter-spacing: -.07em;
@@ -350,7 +350,7 @@ p {
   top: 21px;
   left: 20px;
   color: #202b23;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -.08em;
@@ -358,7 +358,7 @@ p {
 
 .goodside-wordmark span {
   margin-left: 2px;
-  font-family: "Archivo", sans-serif;
+  font-family: "Inter", sans-serif;
   font-size: 8px;
   vertical-align: top;
 }
@@ -388,7 +388,7 @@ p {
 
 .goodside-card strong {
   color: #29362a;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 30px;
   font-weight: 500;
   letter-spacing: -.07em;
@@ -456,7 +456,7 @@ p {
   left: 19px;
   z-index: 1;
   color: #463c35;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 36px;
   font-weight: 500;
   letter-spacing: -.1em;
@@ -557,7 +557,7 @@ p {
 
 .project-meta h3 {
   margin: 7px 0 3px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 21px;
   font-weight: 500;
   letter-spacing: -.05em;
@@ -589,7 +589,7 @@ p {
 
 .about-section h2 {
   margin: 22px 0 16px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 32px;
   font-weight: 500;
   letter-spacing: -.07em;
@@ -638,7 +638,7 @@ p {
   border-radius: 50%;
   background: var(--lime);
   color: var(--ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -.1em;
@@ -661,7 +661,7 @@ p {
   position: relative;
   z-index: 1;
   margin: 20px 0 11px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-size: 40px;
   font-weight: 500;
   letter-spacing: -.08em;
@@ -859,6 +859,56 @@ p {
   --blue: #a64f68;
 }
 
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 42%, #38252d 0%, #20171c 52%, #151215 100%);
+  color: var(--paper);
+  opacity: 1;
+  transition: opacity 900ms ease;
+}
+
+.intro-loader.is-revealing {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.intro-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.intro-loader-title {
+  max-width: 100%;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.intro-loader .star-border {
+  min-height: 50px;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.intro-loader-caption {
+  margin: -5px 0 0;
+  color: rgb(255 250 247 / 70%);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
 body {
   background: #f6efeb;
 }
@@ -996,7 +1046,7 @@ button:focus-visible,
 .hero-name {
   max-width: 100%;
   margin: 20px 0 13px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
   font-weight: 500;
   letter-spacing: -.055em;
   line-height: 1.16;
@@ -1057,6 +1107,7 @@ button:focus-visible,
 
 .portrait-column {
   position: relative;
+  perspective: 1100px;
   padding-bottom: 23px;
 }
 
@@ -1066,6 +1117,15 @@ button:focus-visible,
   margin: 0;
   border-radius: 48% 48% 4px 4px / 36% 36% 4px 4px;
   background: #e8cdda;
+  box-shadow: 12px 18px 30px rgb(68 43 53 / 20%), 0 3px 8px rgb(68 43 53 / 10%);
+  transform: rotateX(2deg) rotateY(-3deg);
+  transform-style: preserve-3d;
+  transition: transform 450ms ease, box-shadow 450ms ease;
+}
+
+.portrait-column:hover .portrait-frame {
+  box-shadow: 8px 22px 36px rgb(68 43 53 / 24%), 0 4px 10px rgb(68 43 53 / 12%);
+  transform: rotateX(0) rotateY(0) translateZ(12px);
 }
 
 .profile-photo {
@@ -1076,6 +1136,7 @@ button:focus-visible,
   height: 100%;
   object-fit: cover;
   object-position: center 27%;
+  transform: translateZ(18px) scale(1.02);
 }
 
 .portrait-caption {
@@ -1129,7 +1190,7 @@ button:focus-visible,
 .about-section h2,
 .section-heading h2 {
   color: var(--ink);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Playfair Display", serif;
 }
 
 .about-section h2 {
@@ -1506,6 +1567,17 @@ button:focus-visible,
     padding-inline: 19px;
   }
 
+  .intro-loader-content {
+    width: min(100%, 290px);
+    gap: 18px;
+  }
+
+  .intro-loader .star-border {
+    max-width: 100%;
+    padding-inline: 16px;
+    font-size: 9px;
+  }
+
   .site-header {
     padding-inline: 17px;
   }
@@ -1521,6 +1593,18 @@ button:focus-visible,
 
   .hero-name {
     font-size: 30px;
+  }
+
+  .work-heading {
+    gap: 10px;
+  }
+
+  .work-heading h2 {
+    font-size: clamp(25px, 8.5vw, 30px);
+  }
+
+  .contact-section h2 {
+    font-size: clamp(29px, 9.5vw, 34px);
   }
 
   .contact-button {

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Highlight } from '@animate-ui/react/primitives/effects/highlight';
 import {
   RippleButton,
@@ -10,6 +10,7 @@ import FlexCarousel from './components/FlexCarousel';
 import FoldText from './components/FoldText';
 import GlowCursor from './components/GlowCursor';
 import SplashCursor from './components/SplashCursor';
+import StarBorder from './components/StarBorder';
 import flowerOne from '../images/flower1.jpg';
 import flowerTwo from '../images/flower2.jpg';
 import flowerThree from '../images/flower3.jpg';
@@ -68,6 +69,9 @@ const foldTextOptions = {
   fontWeight: 500,
 };
 
+const LOADER_MIN_DURATION = 5000;
+const LOADER_FADE_DURATION = 900;
+
 function ContactLink({ href, children, className = '' }) {
   return (
     <RippleButton asChild className={`contact-button ${className}`}>
@@ -111,8 +115,92 @@ function BottomNav() {
 }
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [isRevealing, setIsRevealing] = useState(false);
+
+  useEffect(() => {
+    let revealTimeout;
+    let hideTimeout;
+    let cancelled = false;
+    const startedAt = performance.now();
+
+    const revealPortfolio = async () => {
+      const carouselImages = flowerItems.map(({ src }) => new Promise(resolve => {
+        const image = new Image();
+        const finish = () => resolve();
+        image.addEventListener('load', finish, { once: true });
+        image.addEventListener('error', finish, { once: true });
+        image.src = src;
+        if (image.complete) finish();
+      }));
+
+      await Promise.all([document.fonts.ready, ...carouselImages]);
+      if (cancelled) return;
+
+      const remainingTime = Math.max(
+        0,
+        LOADER_MIN_DURATION - LOADER_FADE_DURATION - (performance.now() - startedAt)
+      );
+      revealTimeout = window.setTimeout(() => {
+        setIsRevealing(true);
+        hideTimeout = window.setTimeout(() => setIsLoading(false), LOADER_FADE_DURATION);
+      }, remainingTime);
+    };
+
+    if (document.readyState === 'complete') {
+      revealPortfolio();
+    } else {
+      window.addEventListener('load', revealPortfolio, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(revealTimeout);
+      window.clearTimeout(hideTimeout);
+      window.removeEventListener('load', revealPortfolio);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isLoading) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isLoading]);
+
   return (
-    <main className="portfolio-shell">
+    <>
+      {isLoading && (
+        <div className={`intro-loader${isRevealing ? ' is-revealing' : ''}`} role="status" aria-live="polite">
+          <div className="intro-loader-content">
+            <p className="intro-loader-title">Jhanna Alliyah Buenaventura</p>
+            <StarBorder
+              as="div"
+              aria-hidden="true"
+              color="#ffffff"
+              trailColor="#ec4899"
+              duration={4}
+              direction="clockwise"
+              stars={1}
+              trailLength={0.3}
+              thickness={1}
+              radius={12}
+              glow={0.6}
+              hover="lap"
+              sparkle={false}
+              clickPulse={false}
+              theme="dark"
+            >
+              Preparing your creative world
+            </StarBorder>
+            <p className="intro-loader-caption">Fashion · Art · Craft</p>
+          </div>
+        </div>
+      )}
+      <main className="portfolio-shell" aria-hidden={isLoading} inert={isLoading}>
       <GlowCursor
         className="portfolio-glow"
         color="#ec4899"
@@ -167,27 +255,6 @@ function App() {
       </header>
 
       <section className="hero section-pad" id="home">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" /> A creative soul who loves to make</p>
-          <h1 className="hero-name" aria-label="Jhanna Alliyah Buenaventura">
-            <span className="name-line">
-              <FoldText {...foldTextOptions} text="Jhanna Alliyah" />
-            </span>
-            <span className="name-line">
-              <FoldText {...foldTextOptions} text="Buenaventura" />
-            </span>
-          </h1>
-          <p className="hero-role">Fashion designer <span>·</span> Art designer <span>·</span> Crafter</p>
-          <p className="hero-intro">
-            I shape ideas with both hands and imagination — creating expressive silhouettes,
-            visual worlds, thoughtful flavors, one-of-a-kind pieces, and photographs that hold
-            a moment a little longer.
-          </p>
-          <a className="text-link" href="#work">
-            Explore my work <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-
         <div className="portrait-column">
           <div className="portrait-frame">
             <SplashCursor
@@ -209,6 +276,26 @@ function App() {
             <span className="note-star" aria-hidden="true">✳</span>
             <span>Curious by nature,<br />hands-on by choice.</span>
           </div>
+        </div>
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="eyebrow-dot" /> A creative soul who loves to make</p>
+          <h1 className="hero-name" aria-label="Jhanna Alliyah Buenaventura">
+            <span className="name-line">
+              <FoldText {...foldTextOptions} text="Jhanna Alliyah" />
+            </span>
+            <span className="name-line">
+              <FoldText {...foldTextOptions} text="Buenaventura" />
+            </span>
+          </h1>
+          <p className="hero-role">Fashion designer <span>·</span> Art designer <span>·</span> Crafter</p>
+          <p className="hero-intro">
+            I shape ideas with both hands and imagination — creating expressive silhouettes,
+            visual worlds, thoughtful flavors, one-of-a-kind pieces, and photographs that hold
+            a moment a little longer.
+          </p>
+          <a className="text-link" href="#work">
+            Explore my work <span aria-hidden="true">↓</span>
+          </a>
         </div>
         <span className="hero-side-note" aria-hidden="true">DESIGN · MAKE · REPEAT</span>
       </section>
@@ -268,7 +355,7 @@ function App() {
           followCursor={false}
           autoplay={false}
           interval={4}
-          captureWheel
+          captureWheel={false}
           style={{ height: '560px' }}
         />
       </section>
@@ -312,7 +399,8 @@ function App() {
       </footer>
 
       <BottomNav />
-    </main>
+      </main>
+    </>
   );
 }
 
