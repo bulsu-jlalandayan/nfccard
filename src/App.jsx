@@ -11,6 +11,7 @@ import FoldText from './components/FoldText';
 import GlowCursor from './components/GlowCursor';
 import SplashCursor from './components/SplashCursor';
 import StarBorder from './components/StarBorder';
+import SwipeRow from './components/SwipeRow';
 import flowerOne from '../images/flower1.jpg';
 import flowerTwo from '../images/flower2.jpg';
 import flowerThree from '../images/flower3.jpg';
@@ -379,9 +380,36 @@ function App() {
           <h2>Let’s make<br /><em>something lovely.</em></h2>
           <p className="contact-intro">I’d love to hear from you. Find me on social or reach out by phone.</p>
           <div className="contact-actions">
-            <ContactLink href="tel:+639624807519" className="phone-button">
-              <span aria-hidden="true">☎</span> Call 0962 480 7519
-            </ContactLink>
+            <SwipeRow
+              className="contact-swipe-row"
+              actions={[
+                { id: 'call', label: 'Call', icon: <span aria-hidden="true">☎</span> },
+                { id: 'text', label: 'Text', icon: <span aria-hidden="true">✉</span> },
+              ]}
+              onAction={action => {
+                if (action.id === 'text') window.location.href = 'sms:+639624807519';
+              }}
+              onCommit={action => {
+                if (action.id === 'call') window.location.href = 'tel:+639624807519';
+              }}
+              actionColor="#542a39"
+              drawerColor="#8d5968"
+              rowColor="#6f394b"
+              textColor="#ffffff"
+              height={58}
+              radius={12}
+              actionWidth={80}
+              direction="left"
+              fullSwipe={false}
+              label="Call or text Jhanna"
+            >
+              <span className="contact-swipe-icon" aria-hidden="true">☎</span>
+              <span className="contact-swipe-copy">
+                <span>Call or text</span>
+                <span className="contact-swipe-number">0962 480 7519</span>
+              </span>
+              <span className="contact-swipe-cue" aria-hidden="true">SWIPE ←</span>
+            </SwipeRow>
             <ContactLink href={socialLinks[0].href} className="social-button">
               Instagram <span aria-hidden="true">↗</span>
             </ContactLink>

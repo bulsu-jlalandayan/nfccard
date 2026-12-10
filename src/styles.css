@@ -1446,9 +1446,51 @@ button:focus-visible,
 }
 
 .contact-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
+  display: grid;
+  width: min(100%, 390px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.contact-swipe-row {
+  width: 100%;
+  max-width: 100%;
+  grid-column: 1 / -1;
+  box-shadow: 0 10px 24px -14px rgb(83 42 57 / 70%);
+}
+
+.contact-swipe-row .swipe-row__surface {
+  gap: 12px;
+  padding-inline: 18px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.contact-swipe-icon {
+  color: #f2d5c0;
+  font-size: 15px;
+}
+
+.contact-swipe-copy {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+}
+
+.contact-swipe-number {
+  color: #f2d5c0;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: .08em;
+}
+
+.contact-swipe-cue {
+  margin-left: auto;
+  color: rgb(255 255 255 / 72%);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: .14em;
 }
 
 .contact-button {
@@ -1468,9 +1510,15 @@ button:focus-visible,
 }
 
 .contact-button.social-button {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  border-radius: 999px;
   border-color: rgb(111 57 75 / 36%);
   background: rgb(255 250 247 / 72%);
   color: #603747;
+  font-size: 9px;
+  letter-spacing: .04em;
 }
 
 .contact-button.social-button:hover {
